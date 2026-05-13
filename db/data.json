@@ -1,12 +1,5 @@
 [
   {
-    "food": "Burger",
-    "customer": "Rahim",
-    "quantity": 3,
-    "price": 1200,
-    "id": "11"
-  },
-  {
     "food": "Pizza",
     "customer": "Karim",
     "quantity": 2,
@@ -47,5 +40,12 @@
     "quantity": 3,
     "price": 900,
     "id": "77"
+  },
+  {
+    "food": "Chissee Pizza",
+    "customer": "Karim ",
+    "quantity": 4,
+    "price": 201,
+    "id": "97"
   }
 ]

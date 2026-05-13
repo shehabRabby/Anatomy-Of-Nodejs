@@ -1,4 +1,6 @@
-import type { Res } from "./types";
+import { resolve } from "node:dns";
+import type { Req, Res } from "./types";
+import { rejects } from "node:assert";
 
 export function sendResponse<T>(
   res: Res,
@@ -14,3 +16,33 @@ export function sendResponse<T>(
     }),
   );
 }
+
+export const extractRequestInfo = async <T>(req: Req) => {
+  const params = req.url?.split("/").filter(Boolean) ?? [];
+  const body =
+    req.method === "POST" || req.method === "PUT" || req.method === "PATCH"
+      ? await parseBody<T>(req)
+      : null;
+  return {
+    url: req.url ?? "/",
+    method: req.method,
+    params: params,
+    body: body,
+  };
+};
+
+export const parseBody = async <T>(req: Req): Promise<T | null> => {
+  return new Promise((resolve, rejects) => {
+    let body = "";
+    req.on("data", (chunk) => {
+      body += chunk.toString();
+    });
+    req.on("end", () => {
+      try {
+        resolve(JSON.parse(body));
+      } catch (error) {
+        rejects(new Error("Invalid Data"));
+      }
+    });
+  });
+};

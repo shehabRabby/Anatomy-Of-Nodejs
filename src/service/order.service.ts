@@ -2,6 +2,7 @@ import path from "path";
 import fs from "fs/promises";
 import type { Order } from "../types";
 
+
 const DB_PATH = path.join(process.cwd(), "db", "data.json");
 
 class OrderService {
@@ -46,17 +47,32 @@ class OrderService {
   }
 
   //UPDATE
+  async update(
+    id: string,
+    updates: Partial<Omit<Order, "id">>,
+  ): Promise<Order | null> {
+    const data = await this.readData();
+    const i = data.findIndex((order) => order.id === id);
+    if (i === -1) return null;
 
+    data[i] = { ...data[i], ...updates } as Order;
 
+    await this.writeData(data);
+    return data[i];
+  }
+
+  //DELETE
+  async delete(id: string) {
+    const data = await this.readData();
+    const i = data.findIndex((order) => order.id === id);
+    if (i === -1) return false;
+    data.splice(i, 1);
+
+    await this.writeData(data);
+    return true;
+  }
 }
 
-const orderService = new OrderService();
+export const orderService = new OrderService();
 
-// await orderService.create({
-//   food: "Pizza",
-//   customer: "kami",
-//   quantity: 4,
-//   price: 5000,
-// });
-
-console.log(await orderService.getById("23"))
+// console.log(await orderService.getById("23"));

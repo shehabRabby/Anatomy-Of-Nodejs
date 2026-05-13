@@ -1,8 +1,9 @@
 import { createServer } from "http";
 import { sendResponse } from "./util";
 import { orderRoute } from "./routes/order.route";
+import type { Req } from "./types";
 
-const server = createServer((req, res) => {
+const server = createServer(async (req, res) => {
   const url = req.url ?? "/";
 
   if (url === "/") {
@@ -11,7 +12,7 @@ const server = createServer((req, res) => {
   }
 
     if (url.startsWith("/order")) {
-    orderRoute(req,res)
+    await orderRoute(req as Req,res)
     return
   }
 
