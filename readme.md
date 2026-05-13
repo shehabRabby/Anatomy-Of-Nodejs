@@ -1,3 +1,7 @@
+
+
+                            Project Setup
+
 npm init -y
 npm i -g typescript // globaly install
 tsc --init

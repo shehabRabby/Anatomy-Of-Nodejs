@@ -1,16 +1,51 @@
 [
   {
-    "food": "Pizza",
-    "customer": "kami",
-    "quantity": 4,
-    "price": 5000,
-    "id": "23"
+    "food": "Burger",
+    "customer": "Rahim",
+    "quantity": 3,
+    "price": 1200,
+    "id": "11"
   },
   {
     "food": "Pizza",
-    "customer": "jami",
+    "customer": "Karim",
     "quantity": 2,
-    "price": 670,
-    "id": "74"
+    "price": 2500,
+    "id": "22"
+  },
+  {
+    "food": "Pasta",
+    "customer": "Nadia",
+    "quantity": 1,
+    "price": 850,
+    "id": "33"
+  },
+  {
+    "food": "Fried Chicken",
+    "customer": "Sami",
+    "quantity": 4,
+    "price": 3200,
+    "id": "44"
+  },
+  {
+    "food": "Sandwich",
+    "customer": "Tania",
+    "quantity": 2,
+    "price": 600,
+    "id": "55"
+  },
+  {
+    "food": "Biriyani",
+    "customer": "Hasib",
+    "quantity": 5,
+    "price": 4500,
+    "id": "66"
+  },
+  {
+    "food": "Hot Dog",
+    "customer": "Mim",
+    "quantity": 3,
+    "price": 900,
+    "id": "77"
   }
 ]
